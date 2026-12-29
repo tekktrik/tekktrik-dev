@@ -3,6 +3,8 @@
 
 services:
   test-app:
+    container_name: tekktrik-dev-test-app
+    restart: unless-stopped
     build:
       context: ../
       dockerfile: docker/app/Dockerfile
@@ -15,7 +17,15 @@ services:
       - test-cache
     env_file:
       - ../.env
+    healthcheck:
+      test: ["CMD", "uv", "run", "python", "manage.py", "health_check", "health_check-application", "localhost:8000"]
+      interval: 1m
+      timeout: 30s
+      retries: 5
+      start_period: 30s
   test-cache:
+    container_name: tekktrik-dev-test-cache
+    restart: unless-stopped
     build:
       context: ../
       dockerfile: docker/cache/Dockerfile

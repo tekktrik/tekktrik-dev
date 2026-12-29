@@ -14,7 +14,7 @@ RUN uv sync --locked --no-dev --no-install-project
 # Copy site files
 COPY tekktrik_dev/ tekktrik_dev/
 COPY core/ core/
-copy blog/ blog/
+COPY blog/ blog/
 COPY contributions/ contributions/
 COPY manage.py manage.py
 

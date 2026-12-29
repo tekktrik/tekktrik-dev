@@ -19,10 +19,13 @@ Including another URLconf
 
 """
 
+from datetime import timedelta
+
 from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
-from django.urls import path
+from django.urls import include, path
+from health_check.views import HealthCheckView
 
 import blog.views
 import contributions.views
@@ -34,6 +37,27 @@ urlpatterns = [
     path("about/", core.views.about),
     path("recent/", contributions.views.recent),
     path("other/", blog.views.blog),
+    path(
+        "health/",
+        include(
+            [
+                path(
+                    "application/",
+                    HealthCheckView.as_view(
+                        checks=[
+                            "health_check.Cache",
+                            "health_check.Database",
+                            "health_check.Mail",
+                            "health_check.Storage",
+                        ],
+                        max_age=timedelta(seconds=30),
+                        allow_anonymous=True,
+                    ),
+                    name="health_check-application",
+                ),
+            ]
+        ),
+    ),
 ]
 
 if settings.DEBUG:
