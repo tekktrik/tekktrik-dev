@@ -34,3 +34,9 @@ services:
       - ../media:/cache/media
     env_file:
       - ../.env
+    healthcheck:
+      test: ["CMD", "pidof", "crond"]
+      interval: 1m
+      timeout: 30s
+      retries: 5
+      start_period: 30s
